@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Magic Hello World</title>
+<style>
+body { margin:0; height:100vh; overflow:hidden; background:#111; font-family:Arial; }
+h1 { position:absolute; white-space:nowrap; color:white; text-shadow:0 0 15px magenta; animation:pulse 1s infinite ease-in-out; }
+button { position:relative; z-index:5; margin:10px; padding:12px; border:0; border-radius:8px; cursor:pointer; }
+#kaleido { position:fixed; inset:-50%; z-index:-1; background:repeating-conic-gradient(#ff00cc 0deg 15deg,#3333ff 15deg 30deg,#00ffff 30deg 45deg,#111 45deg 60deg); animation:spin 12s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg) scale(2); } }
+@keyframes pulse { 0%,100% { font-size:40px; } 50% { font-size:15px; } }
+.spark { position:absolute; pointer-events:none; font-size:25px; animation:burst 1.5s ease-out forwards; }
+@keyframes burst { to { transform:translate(var(--x),var(--y)) rotate(720deg) scale(0); opacity:0; } }
+</style>
+</head>
+<body>
+<div id="kaleido"></div>
+<button onclick="changeColor()">Change Background 🎨</button>
+<button onclick="speed=6">Speed Up 🚀</button>
+<button onclick="magic()">MAGIC ✨</button>
+<h1 id="hello">Hello, World! 🌎</h1>
+<script>
+const hello=document.getElementById("hello");
+let x=100,y=150,dx=3,dy=3,speed=3;
+function move(){
+x+=dx*speed/3; y+=dy*speed/3;
+if(x+hello.offsetWidth>=innerWidth||x<=0)dx=-dx;
+if(y+hello.offsetHeight>=innerHeight||y<=65)dy=-dy;
+hello.style.left=x+"px"; hello.style.top=y+"px";
+requestAnimationFrame(move);
+}
+move();
+function changeColor(){
+document.getElementById("kaleido").style.filter="hue-rotate("+Math.random()*360+"deg)";
+}
+function magic(){
+for(let i=0;i<200;i++){
+let s=document.createElement("div");
+s.className="spark";
+s.textContent=["✨","⭐","🌈","💖","🎉"][Math.floor(Math.random()*5)];
+s.style.left=innerWidth/2+"px";
+s.style.top=innerHeight/2+"px";
+s.style.setProperty("--x",(Math.random()-.5)*innerWidth+"px");
+s.style.setProperty("--y",(Math.random()-.5)*innerHeight+"px");
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1500);
+}
+}
+</script>
+</body>
+</html>
